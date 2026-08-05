@@ -1,0 +1,97 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-heading: var(--font-syne), 'Syne', sans-serif;
+  --font-body: var(--font-grotesk), 'Space Grotesk', sans-serif;
+  --font-mono: var(--font-jetbrains), monospace;
+  color-scheme: dark;
+}
+
+/* Georgian glyphs need a script that actually renders them; Syne/Space Grotesk are Latin-only. */
+html[lang='ka'] {
+  --font-heading: var(--font-georgian), 'Noto Sans Georgian', sans-serif;
+  --font-body: var(--font-georgian), 'Noto Sans Georgian', sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+body {
+  background-color: #000000;
+  color: #EDEDED;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Georgian text needs more breathing room so descenders/ascenders don't clip against tight Latin line-heights */
+html[lang='ka'] h1,
+html[lang='ka'] h2,
+html[lang='ka'] h3 {
+  line-height: 1.35 !important;
+  letter-spacing: 0 !important;
+}
+html[lang='ka'] p,
+html[lang='ka'] span,
+html[lang='ka'] a,
+html[lang='ka'] li {
+  line-height: 1.65;
+}
+
+::selection {
+  background: #F59E0B;
+  color: #000;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #000;
+}
+::-webkit-scrollbar-thumb {
+  background: #2a2a2a;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #F59E0B;
+}
+
+:focus-visible {
+  outline: 2px solid #F59E0B;
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.grain-overlay {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  opacity: 0.035;
+  mix-blend-mode: overlay;
+}
+
+/* Signature viewfinder corner brackets used on portfolio hover + interactive frames */
+.frame-corner {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border-color: #F59E0B;
+  transition: all 300ms cubic-bezier(0.16, 1, 0.3, 1);
+}
